@@ -1,7 +1,7 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { DxDataGridComponent, DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
-import { DxDataGridModule } from 'devextreme-angular';
-import { DxScrollViewTypes } from 'devextreme-angular/ui/scroll-view';
+import { Component, viewChild } from '@angular/core';
+import { DxDataGridModule, type DxDataGridComponent } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import type { DxScrollViewTypes } from 'devextreme-angular/ui/scroll-view';
 import { Customer, Service } from './app.service';
 
 @Component({
@@ -10,11 +10,10 @@ import { Customer, Service } from './app.service';
   styleUrls: ['./app.component.scss'],
   standalone: true,
   imports: [DxDataGridModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [Service],
 })
 export class AppComponent {
-  @ViewChild('dependentGrid') dependentGrid!: DxDataGridComponent;
+  readonly dependentGrid = viewChild.required<DxDataGridComponent>('dependentGrid');
 
   customers: Customer[];
 
@@ -44,7 +43,7 @@ export class AppComponent {
       const colIdx = match ? parseInt(match[1], 10) : null;
       if (colIdx !== null) {
         const dataField = e.component.columnOption(colIdx, 'dataField');
-        this.dependentGrid.instance.clearSorting();
+        this.dependentGrid().instance.clearSorting();
         this.columnSortOpts = {};
         this.columnSortOpts[dataField] = e.value;
       }
