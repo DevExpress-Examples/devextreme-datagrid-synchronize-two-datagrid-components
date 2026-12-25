@@ -11,7 +11,7 @@ import type { DataGridRef, DataGridTypes } from 'devextreme-react/data-grid';
 import type { ScrollViewTypes } from 'devextreme-react/scroll-view';
 import type dxDataGrid from 'devextreme/ui/data_grid';
 import { customers } from './data/data';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 
 interface ColumnOptions {
   [key: string]: any;
