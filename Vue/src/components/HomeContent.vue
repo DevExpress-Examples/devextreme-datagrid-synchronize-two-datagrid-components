@@ -135,7 +135,7 @@ let dependentScrollable: DxDataGridTypes.Scrollable | null = null;
 
 const onMainGridReady = (e: DxDataGridTypes.ContentReadyEvent) => {
   const scrollable = e.component.getScrollable();
-  scrollable.on('scroll', (scrollEvent: DxScrollViewTypes.ScrollEvent) => {
+  scrollable?.on('scroll', (scrollEvent: DxScrollViewTypes.ScrollEvent) => {
     if (dependentScrollable) {
       dependentScrollable.scrollTo(scrollEvent.scrollOffset);
     }
